@@ -161,6 +161,22 @@ class LoyaltyViewsTests(SimpleTestCase):
         self.assertEqual(response.json(), {"detail": "El canje de puntos no está disponible"})
         http_mock.assert_not_called()
 
+    @mock.patch("api.views.loyalty_views.get_loyalty_secretary")
+    @mock.patch("api.services.loyalty.client.requests.request")
+    def test_non_json_answer_means_unavailable_not_down(self, http_mock, access_mock):
+        # Ruta que IC todavía no tiene, o un 400 de host rechazado: llega HTML, no la API.
+        access_mock.return_value = self.secretary
+        for error_status in (400, 404):
+            with self.subTest(status=error_status):
+                upstream = mock.Mock(status_code=error_status)
+                upstream.json.side_effect = requests.exceptions.JSONDecodeError("no es JSON", "<html>", 0)
+                http_mock.return_value = upstream
+
+                response = self.client.get(reverse("loyalty-summary"))
+
+                self.assertEqual(response.status_code, 503)
+                self.assertEqual(response.json(), {"detail": "El canje de puntos no está disponible"})
+
     @mock.patch("api.views.loyalty_views.LoyaltyPortalClient.request")
     def test_public_confirmation_works_without_session(self, request_mock):
         public_client = APIClient()

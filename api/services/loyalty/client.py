@@ -77,6 +77,8 @@ class LoyaltyPortalClient:
         try:
             data = None if response.status_code == 204 else response.json()
         except requests.exceptions.JSONDecodeError:
-            logger.warning("Interactive Core devolvió una respuesta no JSON en fidelización.")
-            raise LoyaltyUpstreamUnavailable()
+            # Una página HTML con 4xx no es la API: ruta que aún no existe, host rechazado o un proxy.
+            # Interactive Core sí respondió, así que el aviso es "no disponible", no "no responde".
+            logger.warning("Interactive Core devolvió una respuesta no JSON en fidelización (HTTP %s).", response.status_code)
+            raise LoyaltyUnavailable()
         return LoyaltyPortalResponse(status_code=response.status_code, data=data)
