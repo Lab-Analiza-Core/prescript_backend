@@ -70,6 +70,22 @@ class ApiRouteContractTests(SimpleTestCase):
         "appointment-past-reschedule": ("/api/v1/appointments/7/reschedule", {"pk": 7}),
         "prescription-list-create": ("/api/v1/prescriptions", {}),
         "prescription-detail": ("/api/v1/prescriptions/7", {"pk": 7}),
+        "loyalty-summary": ("/api/v1/loyalty/summary", {}),
+        "loyalty-sync": ("/api/v1/loyalty/sync", {}),
+        "loyalty-movements": ("/api/v1/loyalty/movements", {}),
+        "loyalty-doctors": ("/api/v1/loyalty/doctors", {}),
+        "loyalty-regions": ("/api/v1/loyalty/regions", {}),
+        "loyalty-region": ("/api/v1/loyalty/region", {}),
+        "loyalty-home": ("/api/v1/loyalty/home", {}),
+        "loyalty-categories": ("/api/v1/loyalty/categories", {}),
+        "loyalty-rewards": ("/api/v1/loyalty/rewards", {}),
+        "loyalty-reward-detail": ("/api/v1/loyalty/rewards/7", {"id": 7}),
+        "loyalty-cart-validate": ("/api/v1/loyalty/cart/validate", {}),
+        "loyalty-requests": ("/api/v1/loyalty/requests", {}),
+        "loyalty-request-detail": ("/api/v1/loyalty/requests/7", {"id": 7}),
+        "loyalty-request-cancel": ("/api/v1/loyalty/requests/7/cancel", {"id": 7}),
+        "loyalty-request-confirmation": ("/api/v1/loyalty/requests/7/confirmation", {"id": 7}),
+        "loyalty-confirm": ("/api/v1/loyalty/confirm/token-1234567890", {"token": "token-1234567890"}),
     }
 
     def test_named_routes_keep_their_public_paths(self):

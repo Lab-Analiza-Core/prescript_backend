@@ -35,7 +35,7 @@ DEFAULT_CLIENT_ORIGIN_REGEXES = [
 
 CORS_ALLOW_CREDENTIALS = True
 # El frontend envia el pais activo en esta cabecera; sin permitirla el navegador bloquea la peticion.
-CORS_ALLOW_HEADERS = (*default_headers, "x-prescript-country")
+CORS_ALLOW_HEADERS = (*default_headers, "x-prescript-country", "idempotency-key")
 CORS_ALLOW_PRIVATE_NETWORK = env.bool("CORS_ALLOW_PRIVATE_NETWORK", default=True)
 CORS_ALLOWED_ORIGINS = list(
     dict.fromkeys(DEFAULT_CLIENT_ORIGINS + env.list("CORS_ALLOWED_ORIGINS", default=[]))
@@ -147,6 +147,7 @@ REST_FRAMEWORK = {
         "affiliation_search": "60/hour",
         "login": "10/minute",
         "token_refresh": "30/minute",
+        "loyalty_confirm": "30/hour",
     },
 }
 
@@ -219,6 +220,9 @@ if env.bool("TRUST_PROXY_SSL_HEADER", default=not DEBUG):
 
 INTERACTIVE_CORE_API_BASE_URL = env("INTERACTIVE_CORE_API_BASE_URL", default="")
 INTERACTIVE_CORE_API_TOKEN = env("INTERACTIVE_CORE_API_TOKEN", default="")
+INTERACTIVE_CORE_LOYALTY_API_URL = env("INTERACTIVE_CORE_LOYALTY_API_URL", default="")
+INTERACTIVE_CORE_LOYALTY_SERVICE_KEY = env("INTERACTIVE_CORE_LOYALTY_SERVICE_KEY", default="")
+INTERACTIVE_CORE_LOYALTY_TIMEOUT = env.int("INTERACTIVE_CORE_LOYALTY_TIMEOUT", default=10)
 PRESCRIPT_TOP_DOCTOR_MIN_SCORE = env.float("PRESCRIPT_TOP_DOCTOR_MIN_SCORE", default=80.0)
 PRESCRIPT_INTERACTIVE_CORE_DOCTOR_ROLES = env.list(
     "PRESCRIPT_INTERACTIVE_CORE_DOCTOR_ROLES",

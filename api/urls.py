@@ -10,4 +10,5 @@ urlpatterns = [
     path("", include("api.routes.theme")),
     path("", include("api.routes.administration")),
     path("", include("api.routes.clinical")),
+    path("", include("api.routes.loyalty")),
 ]
