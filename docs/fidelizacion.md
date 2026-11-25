@@ -46,7 +46,7 @@ Prefijo `/api/v1/loyalty/` en Prescript. Cada una llama a la ruta de IC indicada
 | GET | `movements` | `secretaries/<sid>/movements` | Filtros `from`, `to`, `type`, `page` |
 | GET | `doctors` | `secretaries/<sid>/doctors` | |
 | GET | `regions` | `regions?country=` | |
-| PUT | `region` | `secretaries/<sid>/region` | `{region_id}` |
+| PUT | `region` | `secretaries/<sid>/region` | `{region_id}`. Solo la primera vez: si ya tiene región, 409 "Tu región solo la puede cambiar tu coordinadora." |
 | GET | `home` | `home?country=` | |
 | GET | `categories` | `categories?country=` | |
 | GET | `rewards` | `secretaries/<sid>/rewards?country=` | Filtros `category`, `q`, `min_points`, `max_points`, `affordable`, `page`. Va por asistente porque `affordable` ("solo lo que me alcanza") compara contra su proyectado |
@@ -184,7 +184,7 @@ Piezas compartidas:
 |---|---|
 | `components/LoyaltySection.jsx` | Marco de la sección: lee `summary` una vez, muestra los puntos, el aviso de bloqueo, la región y las pestañas, y pasa `{summary, reloadSummary, cart, locale}` por `<Outlet context>` |
 | `components/PendingConfirmationModal.jsx` | Lo monta `DashboardLayout` para las asistentes: pregunta por la primera entrega de `pending_confirmations`. "Recordarme después" la oculta hasta cerrar el navegador |
-| `components/RegionModal.jsx` | La asistente elige su región. Se abre sola si no tiene; "Más tarde" la deja en paz durante la sesión |
+| `components/RegionModal.jsx` | La asistente elige su región **una sola vez**: se abre sola si no tiene y "Más tarde" la deja en paz durante la sesión. Con región ya puesta se muestra sin botón: la cambia solo la coordinadora |
 | `components/ReceiptForm.jsx` | La pregunta de recepción y la encuesta. La usan el detalle, el aviso y la página pública |
 | `components/LoyaltyParts.jsx` | `StatusBadge`, `PointsPrice`, `QuantityStepper` y `LoyaltyDialog` (marco de modal con portal) |
 | `hooks/useLoyaltyCart.js` | Carrito en `localStorage` por usuario (`prescript_loyalty_cart_<id>`); sin almacenamiento dura la pestaña |
