@@ -29,7 +29,7 @@ LOYALTY_ROUTES = {
     "region": LoyaltyRoute(("PUT",), "secretaries/<sid>/region"),
     "home": LoyaltyRoute(("GET",), "home", add_country=True),
     "categories": LoyaltyRoute(("GET",), "categories", add_country=True),
-    # Por asistente: "affordable" filtra contra su proyectado, que solo IC conoce.
+    # Por secretaria: "affordable" filtra contra su proyectado, que solo IC conoce.
     "rewards": LoyaltyRoute(
         ("GET",),
         "secretaries/<sid>/rewards",

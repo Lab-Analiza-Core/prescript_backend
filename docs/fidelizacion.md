@@ -1,6 +1,6 @@
-# Fidelización: canje de puntos de asistentes
+# Fidelización: canje de puntos de secretarias
 
-Prescript es **solo el cliente** de la asistente (rol `SECRETARY`). Los puntos, el catálogo, las solicitudes y las
+Prescript es **solo el cliente** de la secretaria (rol `SECRETARY`). Los puntos, el catálogo, las solicitudes y las
 entregas viven en Interactive Core (IC); el saldo real sigue en CRM2 y IC solo lo lee. Prescript no guarda nada de
 fidelización: su backend reenvía cada pedido a la API de servicio de IC con una llave propia.
 
@@ -30,9 +30,9 @@ Sin URL configurada, todas las rutas responden 503 "El canje de puntos no está 
 ## Quién puede usarlo
 
 - Usuario con rol `SECRETARY` y `secretary_portal_profile` activo, de origen `interactive_core` y con
-  `secretaria_interactivecore_id`. Si no cumple, 403 sin llamar a IC. Las asistentes externas no participan.
-- `<sid>` (el id de la asistente en IC) sale **siempre** del perfil. El navegador nunca lo manda; si lo manda, se ignora.
-- El país es el del perfil de la asistente (`country.code`). Se agrega como `country` en las rutas de catálogo.
+  `secretaria_interactivecore_id`. Si no cumple, 403 sin llamar a IC. Las secretarias externas no participan.
+- `<sid>` (el id de la secretaria en IC) sale **siempre** del perfil. El navegador nunca lo manda; si lo manda, se ignora.
+- El país es el del perfil de la secretaria (`country.code`). Se agrega como `country` en las rutas de catálogo.
 
 ## Rutas
 
@@ -49,7 +49,7 @@ Prefijo `/api/v1/loyalty/` en Prescript. Cada una llama a la ruta de IC indicada
 | PUT | `region` | `secretaries/<sid>/region` | `{region_id}`. Solo la primera vez: si ya tiene región, 409 "Tu región solo la puede cambiar tu coordinadora." |
 | GET | `home` | `home?country=` | |
 | GET | `categories` | `categories?country=` | |
-| GET | `rewards` | `secretaries/<sid>/rewards?country=` | Filtros `category`, `q`, `min_points`, `max_points`, `affordable`, `page`. Va por asistente porque `affordable` ("solo lo que me alcanza") compara contra su proyectado |
+| GET | `rewards` | `secretaries/<sid>/rewards?country=` | Filtros `category`, `q`, `min_points`, `max_points`, `affordable`, `page`. Va por secretaria porque `affordable` ("solo lo que me alcanza") compara contra su proyectado |
 | GET | `rewards/<id>` | `reward/<id>` | |
 | POST | `cart/validate` | `secretaries/<sid>/cart/validate` | |
 | GET | `requests` | `secretaries/<sid>/requests` | Filtros `status`, `page` |
@@ -183,8 +183,8 @@ Piezas compartidas:
 | Archivo | Para qué |
 |---|---|
 | `components/LoyaltySection.jsx` | Marco de la sección: lee `summary` una vez, muestra los puntos, el aviso de bloqueo, la región y las pestañas, y pasa `{summary, reloadSummary, cart, locale}` por `<Outlet context>` |
-| `components/PendingConfirmationModal.jsx` | Lo monta `DashboardLayout` para las asistentes: pregunta por la primera entrega de `pending_confirmations`. "Recordarme después" la oculta hasta cerrar el navegador |
-| `components/RegionModal.jsx` | La asistente elige su región **una sola vez**: se abre sola si no tiene y "Más tarde" la deja en paz durante la sesión. Con región ya puesta se muestra sin botón: la cambia solo la coordinadora |
+| `components/PendingConfirmationModal.jsx` | Lo monta `DashboardLayout` para las secretarias: pregunta por la primera entrega de `pending_confirmations`. "Recordarme después" la oculta hasta cerrar el navegador |
+| `components/RegionModal.jsx` | La secretaria elige su región **una sola vez**: se abre sola si no tiene y "Más tarde" la deja en paz durante la sesión. Con región ya puesta se muestra sin botón: la cambia solo la coordinadora |
 | `components/ReceiptForm.jsx` | La pregunta de recepción y la encuesta. La usan el detalle, el aviso y la página pública |
 | `components/LoyaltyParts.jsx` | `StatusBadge`, `PointsPrice`, `QuantityStepper` y `LoyaltyDialog` (marco de modal con portal) |
 | `hooks/useLoyaltyCart.js` | Carrito en `localStorage` por usuario (`prescript_loyalty_cart_<id>`); sin almacenamiento dura la pestaña |
