@@ -58,7 +58,7 @@ class LoyaltyViewsTests(SimpleTestCase):
         self.assertEqual(response.status_code, 200)
         request_mock.assert_called_once_with(
             "GET",
-            "rewards",
+            "secretaries/17/rewards",
             params={"q": "locion", "page": "2", "country": "HN"},
             json=None,
             headers=None,

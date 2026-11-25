@@ -49,7 +49,7 @@ Prefijo `/api/v1/loyalty/` en Prescript. Cada una llama a la ruta de IC indicada
 | PUT | `region` | `secretaries/<sid>/region` | `{region_id}` |
 | GET | `home` | `home?country=` | |
 | GET | `categories` | `categories?country=` | |
-| GET | `rewards` | `rewards?country=` | Filtros `category`, `q`, `min_points`, `max_points`, `affordable`, `page` |
+| GET | `rewards` | `secretaries/<sid>/rewards?country=` | Filtros `category`, `q`, `min_points`, `max_points`, `affordable`, `page`. Va por asistente porque `affordable` ("solo lo que me alcanza") compara contra su proyectado |
 | GET | `rewards/<id>` | `reward/<id>` | |
 | POST | `cart/validate` | `secretaries/<sid>/cart/validate` | |
 | GET | `requests` | `secretaries/<sid>/requests` | Filtros `status`, `page` |
